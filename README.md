@@ -34,11 +34,14 @@ steps:
   - uses: actions/checkout@v4
     with:
       fetch-depth: 0 # Required for commit history
+      filter: blob:none # Fetch file contents on demand
 
   - uses: linear/linear-release-action@v0
     with:
       access_key: ${{ secrets.LINEAR_ACCESS_KEY }}
 ```
+
+`fetch-depth: 0` with `filter: blob:none` makes a blobless clone: it keeps the full commit history the action scans, while Git fetches file contents only when they're needed. This keeps checkouts fast on large repositories.
 
 ### AI-assisted setup
 
