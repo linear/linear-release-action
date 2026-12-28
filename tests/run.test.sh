@@ -74,6 +74,10 @@ for command in sync complete update; do
   echo "ok - $command omits an unset description"
 done
 
+invoke_runner sync INPUT_NAME= INPUT_VERSION= INPUT_STAGE=
+assert_args sync --json
+echo "ok - sync runs without optional inputs"
+
 # Compare the entire output file with the expected framing and original values.
 # This rejects extra directives, duplicate outputs, and altered multiline data.
 assert_outputs() {

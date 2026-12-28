@@ -44,7 +44,8 @@ if [[ "$COMMAND" == "update" && -z "${INPUT_STAGE:-}" ]]; then
   exit 1
 fi
 
-args=()
+# Never empty: expanding an empty array under `set -u` fails on the bash 3.2 that macOS ships.
+args=(--json)
 [[ -n "${INPUT_NAME:-}" ]] && args+=("--name=${INPUT_NAME}")
 [[ -n "${INPUT_DESCRIPTION:-}" ]] && args+=("--description=${INPUT_DESCRIPTION}")
 [[ -n "${INPUT_VERSION:-}" ]] && args+=("--release-version=${INPUT_VERSION}")
@@ -99,7 +100,7 @@ fi
 
 echo "Running: $BIN_PATH $COMMAND ${args[*]}"
 
-output=$("$BIN_PATH" "$COMMAND" --json "${args[@]}")
+output=$("$BIN_PATH" "$COMMAND" "${args[@]}")
 
 # Print the raw JSON so it appears in workflow logs
 echo "$output"
