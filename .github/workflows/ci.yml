@@ -66,6 +66,9 @@ jobs:
           RUNNER_OS: ${{ runner.os }}
           GITHUB_TOKEN: ${{ github.token }}
 
+      - name: Test CLI argument forwarding
+        run: bash tests/run.test.sh
+
   sync-release:
     name: Sync release management
     needs: [lint, verify-checksums, test-install]
